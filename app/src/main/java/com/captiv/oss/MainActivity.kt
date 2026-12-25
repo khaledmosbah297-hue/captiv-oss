@@ -48,7 +48,6 @@ fun CaptivScreen() {
     var selectedBssid by remember { mutableStateOf("") }
     var scannedNetworks by remember { mutableStateOf(emptyList<RootRunner.ScannedNetwork>()) }
     var isScanning by remember { mutableStateOf(false) }
-    var selectedBssid by remember { mutableStateOf("") }
     var deauthActive by remember { mutableStateOf(false) }
     var injectConcurrent by remember { mutableStateOf(false) }
 
