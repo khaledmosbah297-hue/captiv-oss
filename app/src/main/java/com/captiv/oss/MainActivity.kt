@@ -46,6 +46,9 @@ fun CaptivScreen() {
     var channel by remember { mutableStateOf("6") }
     var handshakePath by remember { mutableStateOf("") }
     var selectedBssid by remember { mutableStateOf("") }
+    var scannedNetworks by remember { mutableStateOf(emptyList<RootRunner.ScannedNetwork>()) }
+    var isScanning by remember { mutableStateOf(false) }
+    var selectedBssid by remember { mutableStateOf("") }
     var deauthActive by remember { mutableStateOf(false) }
     var injectConcurrent by remember { mutableStateOf(false) }
 
@@ -173,7 +176,35 @@ fun CaptivScreen() {
             }
         }
 
-        OutlinedTextField(
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Button(
+                            onClick = {
+                                isScanning = true
+                                statusText = "Scanning..."
+                                scannedNetworks = RootRunner.scanNetworks(selectedIface)
+                                statusText = "Found ${scannedNetworks.size} networks"
+                                isScanning = false
+                            },
+                            modifier = Modifier.weight(1f)
+                        ) { Text(if (isScanning) "Scanning..." else "Scan Wi-Fi") }
+                    }
+                    if (scannedNetworks.isNotEmpty()) {
+                        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            scannedNetworks.forEach { net ->
+                                OutlinedCard(
+                                    onClick = {
+                                        ssid = net.ssid
+                                        channel = net.channel
+                                        selectedBssid = net.bssid
+                                        statusText = "Selected ${net.ssid} (${net.bssid})"
+                                    }
+                                ) {
+                                    Text("${net.ssid} | CH ${net.channel} | ${net.signal}", modifier = Modifier.padding(10.dp))
+                                }
+                            }
+                        }
+                    }
+                    OutlinedTextField(
             value = ssid,
             onValueChange = { ssid = it },
             label = { Text("SSID") },
