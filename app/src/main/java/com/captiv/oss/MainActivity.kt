@@ -45,6 +45,8 @@ fun CaptivScreen() {
     var ssid by remember { mutableStateOf("TestNetwork") }
     var channel by remember { mutableStateOf("6") }
     var handshakePath by remember { mutableStateOf("") }
+    var selectedBssid by remember { mutableStateOf("") }
+    var deauthActive by remember { mutableStateOf(false) }
     var injectConcurrent by remember { mutableStateOf(false) }
 
     var statusText by remember { mutableStateOf("Ready") }
